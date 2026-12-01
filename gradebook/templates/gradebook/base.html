@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang = "en">
+
+<head>
+    <meta charset = "utf-8">
+    <meta name = "viewport" content = "width = device-width, initial-scale = 1">
+    <title>{% block title %}JCU Gradebook{% endblock %}</title>
+</head>
+
+<body>
+    <header>
+        <h2><a href = "{% url 'dashboard' %}">JCU Gradebook</a></h2>
+        {% if user.is_authenticated %}
+        <p>Signed in as {{ user.get_full_name|default:user.username }}</p>
+        <form method = "post" action = "{% url 'logout' %}">{% csrf_token %}<button type = "submit">Log out</button></form>
+        {% endif %}
+        <hr>
+    </header>
+    {% if messages %}<ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+    <main>{% block content %}{% endblock %}</main>
+</body>
+
+</html>

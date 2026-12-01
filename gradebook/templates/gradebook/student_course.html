@@ -1,0 +1,29 @@
+{% extends 'gradebook/base.html' %}
+{% block title %}{{ course.code }} grades · JCU Gradebook{% endblock %}
+{% block content %}
+<p><a href = "{% url 'dashboard' %}">Back to dashboard</a></p>
+<h2>{{ course.code }} — {{ course.name }}</h2>
+<p>Instructor: {{ course.instructor.get_full_name|default:course.instructor.username }}</p>
+
+{% if assignments %}
+<table>
+  <thead><tr><th>Assignment</th><th>Due</th><th>Score</th><th>Feedback</th></tr></thead>
+  <tbody>
+    {% for assignment in assignments %}
+    <tr>
+      <td>{{ assignment.title }}</td>
+      <td>{{ assignment.due_date|default:'—' }}</td>
+      {% if assignment.grade %}
+      <td>{{ assignment.grade.score }} / {{ assignment.points_possible }}</td>
+      <td>{{ assignment.grade.feedback|default:'—' }}</td>
+      {% else %}
+      <td>Not graded</td><td>—</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>This course has no assignments yet.</p>
+{% endif %}
+{% endblock %}

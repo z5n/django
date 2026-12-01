@@ -1,0 +1,10 @@
+{% extends 'gradebook/base.html' %}
+{% block title %}Student dashboard · JCU Gradebook{% endblock %}
+{% block content %}
+<h2>Student dashboard</h2>
+{% if courses %}<h3>Your courses</h3>
+<ul>{% for course in courses %}<li><a href = "{% url 'student_course' course.id %}">{{ course.code }} — {{ course.name
+            }}</a> — {{ course.instructor.get_full_name|default:course.instructor.username }}</li>{% endfor %}</ul>
+{% else %}<p>You are not enrolled in any courses yet. Ask your instructor to enroll your account using your username:
+    <strong>{{ user.username }}</strong>.</p>{% endif %}
+{% endblock %}

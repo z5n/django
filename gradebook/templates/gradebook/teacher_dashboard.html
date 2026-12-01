@@ -1,0 +1,19 @@
+{% extends 'gradebook/base.html' %}
+{% block title %}Instructor Dashboard · JCU Gradebook{% endblock %}
+{% block content %}
+<h2>Instructor Dashboard</h2>
+<p><a href = "{% url 'course_create' %}">Create a course</a></p>
+{% if courses %}
+<h3>Your courses</h3>
+<ul>
+  {% for course in courses %}
+  <li>
+    <a href = "{% url 'course_detail' course.id %}">{{ course.code }} — {{ course.name }}</a>
+    ({{ course.enrollments.count }} students, {{ course.assignments.count }} assignments)
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>You do not have any courses yet. Create one to get started.</p>
+{% endif %}
+{% endblock %}

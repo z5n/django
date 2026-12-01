@@ -1,0 +1,23 @@
+{% extends 'gradebook/base.html' %}
+{% block title %}{{ course.code }} · JCU Gradebook{% endblock %}
+{% block content %}
+<p><a href = "{% url 'dashboard' %}">Back to dashboard</a></p>
+<h2>{{ course.code }} — {{ course.name }}</h2>
+<section>
+    <h3>Assignments</h3>
+    <p><a href = "{% url 'assignment_create' course.id %}">Add an assignment</a></p>
+    {% if assignments %}<ul>{% for assignment in assignments %}<li><a
+                href = "{% url 'assignment_roster' assignment.id %}">{{ assignment.title }}</a> — {{
+            assignment.points_possible }} points{% if assignment.due_date %}, due {{ assignment.due_date }}{% endif %}
+        </li>{% endfor %}</ul>{% else %}<p>No assignments yet.</p>{% endif %}
+</section>
+<section>
+    <h3>Students ({{ students|length }})</h3>
+    {% if students %}<ul>{% for student in students %}<li>{{ student.get_full_name|default:student.username }} ({{
+            student.username }})</li>{% endfor %}</ul>{% else %}<p>No students enrolled yet.</p>{% endif %}
+    <h4>Enroll a student</h4>
+    <p>Enter the username the student used to create their account.</p>
+    <form method = "post" action = "{% url 'enroll_student' course.id %}">{% csrf_token %}{{ enrollment_form.as_p }}<button
+            type = "submit">Enroll student</button></form>
+</section>
+{% endblock %}

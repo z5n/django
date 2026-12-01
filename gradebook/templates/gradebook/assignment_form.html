@@ -1,0 +1,7 @@
+{% extends 'gradebook/base.html' %}
+{% block title %}Add assignment · JCU Gradebook{% endblock %}
+{% block content %}
+<p><a href = "{% url 'course_detail' course.id %}">Back to {{ course.code }}</a></p>
+<h2>Add assignment to {{ course.code }} — {{ course.name }}</h2>
+<form method = "post">{% csrf_token %}{{ form.as_p }}<button type = "submit">Save assignment</button></form>
+{% endblock %}

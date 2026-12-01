@@ -1,0 +1,8 @@
+{% extends 'gradebook/base.html' %}
+{% block title %}Create account · JCU Gradebook{% endblock %}
+{% block content %}
+<h2>Create a student account</h2>
+<p>New accounts are added to the Student group. An administrator can add users to the Instructor group.</p>
+<form method = "post">{% csrf_token %}{{ form.as_p }}<button type = "submit">Create account</button></form>
+<p>Already registered? <a href = "{% url 'login' %}">Log in</a>.</p>
+{% endblock %}

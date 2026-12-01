@@ -1,0 +1,9 @@
+{% extends 'gradebook/base.html' %}
+{% block title %}Enter grade · JCU Gradebook{% endblock %}
+{% block content %}
+<p><a href = "{% url 'assignment_roster' assignment.id %}">Back to grade list</a></p>
+<h2>Grade {{ student.get_full_name|default:student.username }}</h2>
+<p>{{ assignment.title }} — {{ assignment.course.code }}</p>
+<p>Maximum score: {{ assignment.points_possible }}</p>
+<form method = "post">{% csrf_token %}{{ form.as_p }}<button type = "submit">Save grade</button></form>
+{% endblock %}
