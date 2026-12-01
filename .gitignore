@@ -1,1 +1,10 @@
 __pycache__
+db.sqlite3
+.env
+.env.*
+!.env.example
+.vercel/
+staticfiles/
+*.py[cod]
+venv/
+.venv/
