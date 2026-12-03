@@ -8,8 +8,8 @@ def create_role_groups_and_assign_users(apps, schema_editor):
     User = apps.get_model(*settings.AUTH_USER_MODEL.split('.'))
     Profile = apps.get_model('gradebook', 'Profile')
 
-    student_group, _ = Group.objects.using(db).get_or_create(name='Student')
-    instructor_group, _ = Group.objects.using(db).get_or_create(name='Instructor')
+    student_group, _ = Group.objects.using(db).get_or_create(name = 'Student')
+    instructor_group, _ = Group.objects.using(db).get_or_create(name = 'Instructor')
     profiles = {
         profile.user_id: profile.role
         for profile in Profile.objects.using(db).all()

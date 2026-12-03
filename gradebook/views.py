@@ -21,7 +21,7 @@ def signup(request):
     return render(request, 'registration/signup.html', {'form': form})
 
 def is_instructor(user):
-    return user.groups.filter(name='Instructor').exists()
+    return user.groups.filter(name = 'Instructor').exists()
 
 def instructor_required(view):
     @login_required
@@ -114,7 +114,7 @@ def grade_student(request, assignment_id, student_id):
 
 @login_required
 def student_course(request, course_id):
-    if is_instructor(request.user) or not request.user.groups.filter(name='Student').exists():
+    if is_instructor(request.user) or not request.user.groups.filter(name = 'Student').exists():
         messages.error(request, 'This page is available to student accounts.')
         return redirect('dashboard')
     course = get_object_or_404(Course.objects.select_related('instructor'), id = course_id, students = request.user)

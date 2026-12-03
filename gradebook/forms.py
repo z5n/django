@@ -38,7 +38,7 @@ class EnrollmentForm(forms.Form):
             student = User.objects.get(username = username)
         except User.DoesNotExist as exc:
             raise ValidationError('No account has that username.') from exc
-        if not student.groups.filter(name='Student').exists() or student.groups.filter(name='Instructor').exists():
+        if not student.groups.filter(name = 'Student').exists() or student.groups.filter(name = 'Instructor').exists():
             raise ValidationError('That account is not a student account.')
         if self.course.enrollments.filter(student = student).exists():
             raise ValidationError('That student is already enrolled.')
