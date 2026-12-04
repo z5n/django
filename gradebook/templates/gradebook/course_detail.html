@@ -1,23 +1,72 @@
 {% extends 'gradebook/base.html' %}
 {% block title %}{{ course.code }} · JCU Gradebook{% endblock %}
 {% block content %}
-<p><a href = "{% url 'dashboard' %}">Back to dashboard</a></p>
+<p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
 <h2>{{ course.code }} — {{ course.name }}</h2>
+
 <section>
-    <h3>Assignments</h3>
-    <p><a href = "{% url 'assignment_create' course.id %}">Add an assignment</a></p>
-    {% if assignments %}<ul>{% for assignment in assignments %}<li><a
-                href = "{% url 'assignment_roster' assignment.id %}">{{ assignment.title }}</a> — {{
-            assignment.points_possible }} points{% if assignment.due_date %}, due {{ assignment.due_date }}{% endif %}
-        </li>{% endfor %}</ul>{% else %}<p>No assignments yet.</p>{% endif %}
+  <h3>Assignments</h3>
+  <p><a href="{% url 'assignment_create' course.id %}">+ Add an assignment</a></p>
+  {% if assignments %}
+  <ul>
+    {% for assignment in assignments %}
+    <li>
+      <a href="{% url 'assignment_roster' assignment.id %}">{{ assignment.title }}</a>
+      — {{ assignment.points_possible }} points{% if assignment.due_date %}, due {{ assignment.due_date }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No assignments yet.</p>
+  {% endif %}
 </section>
+
 <section>
-    <h3>Students ({{ students|length }})</h3>
-    {% if students %}<ul>{% for student in students %}<li>{{ student.get_full_name|default:student.username }} ({{
-            student.username }})</li>{% endfor %}</ul>{% else %}<p>No students enrolled yet.</p>{% endif %}
-    <h4>Enroll a student</h4>
-    <p>Enter the username the student used to create their account.</p>
-    <form method = "post" action = "{% url 'enroll_student' course.id %}">{% csrf_token %}{{ enrollment_form.as_p }}<button
-            type = "submit">Enroll student</button></form>
+  <h3>Class performance ({{ students|length }} students)</h3>
+  <p class="summary-row">
+    <span class="chip chip-pass">{{ passing }} passing</span>
+    <span class="chip chip-fail">{{ failing }} failing</span>
+    <span class="chip chip-none">{{ ungraded }} not graded yet</span>
+  </p>
+
+  {% if students %}
+  <table>
+    <thead><tr><th>Student</th><th>Username</th><th>Points</th><th>Grade</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td>{{ student.get_full_name|default:student.username }}</td>
+        <td>{{ student.username }}</td>
+        <td>{{ student.summary.earned }} / {{ student.summary.possible }}</td>
+        {% if student.summary.letter %}
+        <td>
+          <span class="badge badge-{{ student.summary.letter|lower }}">{{ student.summary.letter }}</span>
+          <span class="pct">{{ student.summary.percentage }}%</span>
+        </td>
+        <td>
+          {% if student.summary.status == 'Passing' %}
+          <span class="chip chip-pass">Passing</span>
+          {% else %}
+          <span class="chip chip-fail">Failing</span>
+          {% endif %}
+        </td>
+        {% else %}
+        <td><span class="badge badge-none">—</span></td>
+        <td><span class="chip chip-none">Not graded</span></td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No students enrolled yet.</p>
+  {% endif %}
+
+  <h4>Enroll a student</h4>
+  <p>Enter the username the student used to create their account.</p>
+  <form method="post" action="{% url 'enroll_student' course.id %}">
+    {% csrf_token %}{{ enrollment_form.as_p }}
+    <button type="submit">Enroll student</button>
+  </form>
 </section>
 {% endblock %}

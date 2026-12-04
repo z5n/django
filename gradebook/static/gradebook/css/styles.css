@@ -1,0 +1,427 @@
+/* ==========================================================================
+   JCU Gradebook — stylesheet
+   John Cabot University · An American university in the heart of Rome
+
+   Typography: Playfair Display (headings) + Inter (UI/body).
+   Palette:    JCU navy + warm travertine cream + gold accent.
+   ========================================================================== */
+
+:root {
+  --jcu-navy:       #0f2c5c;
+  --jcu-navy-dark:  #091f44;
+  --jcu-navy-50:    #eef2fa;
+  --gold:           #b8893a;
+  --gold-soft:      #e4caa0;
+  --cream:          #faf7f0;    /* warm travertine background */
+  --paper:          #ffffff;
+  --ink-900:        #1a1f2e;
+  --ink-700:        #3d4659;
+  --ink-500:        #6b7488;
+  --ink-300:        #c5cad6;
+  --ink-100:        #e6e9f0;
+  --danger:         #b91c1c;
+
+  --radius:         12px;
+  --radius-sm:      8px;
+  --shadow-sm:      0 1px 2px rgba(15, 44, 92, .05);
+  --shadow-md:      0 4px 16px rgba(15, 44, 92, .08);
+  --shadow-lg:      0 12px 36px rgba(15, 44, 92, .10);
+
+  --font-sans:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif:     'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--cream);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Header ------------------------------------------------------ */
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink-100);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+header::after {
+  /* thin gold hairline under the header, nods to the crest's ribbon */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--jcu-navy) 0%, var(--gold) 50%, var(--jcu-navy) 100%);
+  opacity: .9;
+}
+header a.logo { display: inline-flex; align-items: center; text-decoration: none; }
+header a.logo img {
+  height: 60px; width: auto; display: block;
+  transition: transform .2s ease;
+}
+header a.logo:hover img { transform: translateX(-1px); }
+
+header .wordmark {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-500);
+  letter-spacing: .02em;
+  border-left: 1px solid var(--ink-300);
+  padding-left: 18px;
+  margin-left: 2px;
+}
+
+header .user { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+header .user p { margin: 0; color: var(--ink-700); font-size: .88rem; }
+header .user p strong { color: var(--jcu-navy); font-weight: 600; }
+header .user form { margin: 0; }
+header .user button {
+  background: var(--jcu-navy);
+  border: 1px solid var(--jcu-navy);
+  color: white;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .18s, transform .05s;
+}
+header .user button:hover { background: var(--jcu-navy-dark); }
+header .user button:active { transform: translateY(1px); }
+
+/* ---------- Flash messages --------------------------------------------- */
+.messages {
+  margin: 0; padding: 14px 40px; list-style: none;
+  background: linear-gradient(180deg, var(--jcu-navy-50) 0%, transparent 100%);
+  border-bottom: 1px solid var(--jcu-navy-50);
+  color: var(--jcu-navy);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+/* ---------- Main column ------------------------------------------------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 32px 72px;
+}
+
+main > h2 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--jcu-navy);
+  letter-spacing: -.01em;
+  line-height: 1.15;
+}
+main h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 24px 0 14px;
+  color: var(--jcu-navy);
+}
+main h4 {
+  font-size: .95rem;
+  font-weight: 600;
+  margin: 22px 0 10px;
+  color: var(--ink-700);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+main p { margin: 10px 0; color: var(--ink-700); }
+
+/* "Back to …" link at the top of inner pages */
+main > p:first-child a,
+main > p:first-child a:visited {
+  color: var(--jcu-navy);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 500;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+main > p:first-child a::before { content: "←"; opacity: .7; }
+main > p:first-child a:hover { color: var(--gold); }
+
+/* General inline links */
+main a, main a:visited {
+  color: var(--jcu-navy);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s, color .15s;
+}
+main a:hover { color: var(--gold); border-bottom-color: var(--gold-soft); }
+
+/* "Card" sections */
+main section,
+main > form,
+main > table,
+main > ul:not(.errorlist):not(.messages) {
+  background: var(--paper);
+  padding: 26px 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--ink-100);
+  margin: 18px 0;
+}
+
+main ul { padding-left: 22px; }
+main li { padding: 6px 0; color: var(--ink-700); }
+
+/* ---------- Stats row (dashboards, course view) ------------------------ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 20px 0 24px;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.stat {
+  background: var(--paper);
+  border: 1px solid var(--ink-100);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s, box-shadow .15s;
+}
+.stat:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.stat::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  background: var(--gold); opacity: .85;
+}
+.stat-label {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--jcu-navy);
+  line-height: 1.05;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.stat-sub { font-size: .8rem; color: var(--ink-500); }
+.stat-value.status-passing { color: #15803d; }
+.stat-value.status-failing { color: var(--danger); }
+
+/* When a badge sits inside a stat-value, scale it up */
+.stat-value.badge {
+  min-width: 64px;
+  padding: 10px 16px;
+  font-size: 1.9rem;
+  border-radius: 10px;
+  font-family: var(--font-serif);
+}
+
+/* ---------- Grade badges ----------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .02em;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.badge-a { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.badge-b { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.badge-c { background: #fef3c7; color: #854d0e; border: 1px solid #fde047; }
+.badge-d { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.badge-f { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.badge-none { background: #f1f5f9; color: var(--ink-500); border: 1px solid var(--ink-300); font-weight: 500; }
+
+/* Pass/Fail chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.chip-pass { background: #dcfce7; color: #166534; }
+.chip-fail { background: #fee2e2; color: #991b1b; }
+.chip-none { background: #f1f5f9; color: var(--ink-500); }
+.summary-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 18px; padding: 0; }
+
+/* ---------- Course list on student dashboard --------------------------- */
+.course-list { list-style: none; padding: 0 !important; margin: 0; }
+.course-list > li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink-100);
+}
+.course-list > li:last-child { border-bottom: none; }
+.course-info { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.course-info a {
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: var(--font-serif);
+  border-bottom: none !important;
+}
+.course-info .instructor { font-size: .82rem; color: var(--ink-500); font-style: italic; }
+.pct {
+  font-size: .85rem;
+  color: var(--ink-500);
+  min-width: 48px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Forms ------------------------------------------------------ */
+form p { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; }
+form label { font-weight: 600; font-size: .85rem; color: var(--ink-700); }
+form input[type="text"], form input[type="password"], form input[type="email"],
+form input[type="number"], form input[type="date"], form textarea, form select {
+  width: 100%;
+  max-width: 460px;
+  padding: 10px 13px;
+  font: inherit;
+  font-family: var(--font-sans);
+  border: 1px solid var(--ink-300);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink-900);
+  transition: border-color .15s, box-shadow .15s;
+}
+form input:focus, form textarea:focus, form select:focus {
+  outline: none;
+  border-color: var(--jcu-navy);
+  box-shadow: 0 0 0 3px rgba(15, 44, 92, .14);
+}
+form textarea { min-height: 90px; resize: vertical; }
+
+form .helptext, form span.helptext {
+  display: block;
+  font-size: .76rem;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+form .errorlist, form ul.errorlist {
+  list-style: none; padding: 0; margin: 4px 0;
+  color: var(--danger); font-size: .82rem;
+  background: transparent; border: none; box-shadow: none;
+}
+
+form button[type="submit"] {
+  margin-top: 12px;
+  padding: 11px 24px;
+  background: var(--jcu-navy);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: .92rem;
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: background .18s, transform .05s, box-shadow .18s;
+  box-shadow: 0 1px 2px rgba(15,44,92,.2);
+}
+form button[type="submit"]:hover {
+  background: var(--jcu-navy-dark);
+  box-shadow: 0 4px 12px rgba(15,44,92,.25);
+}
+form button[type="submit"]:active { transform: translateY(1px); }
+
+/* ---------- Tables ----------------------------------------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-500);
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--jcu-navy);
+  background: #fafbfd;
+  font-weight: 600;
+}
+tbody td {
+  padding: 14px;
+  border-bottom: 1px solid var(--ink-100);
+  color: var(--ink-700);
+  font-size: .92rem;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background .1s; }
+tbody tr:hover td { background: var(--jcu-navy-50); }
+tbody td a { font-weight: 500; }
+
+/* ---------- Footer ----------------------------------------------------- */
+footer {
+  background: var(--jcu-navy);
+  color: rgba(255,255,255,.88);
+  padding: 32px 24px 28px;
+  text-align: center;
+  margin-top: 40px;
+  position: relative;
+}
+footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+}
+footer p { margin: 5px 0; font-size: .9rem; }
+footer p em { font-family: var(--font-serif); font-style: italic; color: var(--gold-soft); }
+footer p.fineprint { color: rgba(255,255,255,.55); font-size: .78rem; margin-top: 10px; }
+
+/* ---------- Responsive polish ------------------------------------------ */
+@media (max-width: 780px) {
+  header { padding: 12px 18px; flex-wrap: wrap; gap: 12px; }
+  header a.logo img { height: 46px; }
+  header .wordmark { display: none; }
+  header .user { width: 100%; justify-content: space-between; margin-left: 0; }
+  .messages { padding: 12px 18px; }
+  main { padding: 0 16px 48px; margin: 24px auto; }
+  main > h2 { font-size: 1.65rem; }
+  main section, main > form, main > ul:not(.messages) { padding: 20px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 16px; }
+  .stat-value { font-size: 1.55rem; }
+  .stat-value.badge { font-size: 1.5rem; min-width: 52px; padding: 8px 14px; }
+  thead { display: none; }
+  tbody td { display: block; padding: 6px 14px; }
+  tbody tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--ink-100); }
+}

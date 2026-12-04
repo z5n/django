@@ -1,13 +1,34 @@
 {% extends 'gradebook/base.html' %}
-{% block title %}{{ course.code }} grades · JCU Gradebook{% endblock %}
+{% block title %}{{ course.code }} Grades · JCU Gradebook{% endblock %}
 {% block content %}
-<p><a href = "{% url 'dashboard' %}">Back to dashboard</a></p>
+<p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
 <h2>{{ course.code }} — {{ course.name }}</h2>
 <p>Instructor: {{ course.instructor.get_full_name|default:course.instructor.username }}</p>
 
+<section class="stats">
+  <div class="stat">
+    <span class="stat-label">Current grade</span>
+    {% if summary.letter %}
+    <span class="stat-value badge badge-{{ summary.letter|lower }}">{{ summary.letter }}</span>
+    <span class="stat-sub">{{ summary.percentage }}% &middot; {{ summary.earned }} / {{ summary.possible }} pts</span>
+    {% else %}
+    <span class="stat-value">—</span>
+    <span class="stat-sub">Not graded yet</span>
+    {% endif %}
+  </div>
+  <div class="stat">
+    <span class="stat-label">GPA</span>
+    <span class="stat-value">{% if summary.points is not None %}{{ summary.points }}{% else %}—{% endif %}</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Status</span>
+    <span class="stat-value status-{{ summary.status|lower }}">{{ summary.status }}</span>
+  </div>
+</section>
+
 {% if assignments %}
 <table>
-  <thead><tr><th>Assignment</th><th>Due</th><th>Score</th><th>Feedback</th></tr></thead>
+  <thead><tr><th>Assignment</th><th>Due</th><th>Score</th><th>Grade</th><th>Feedback</th></tr></thead>
   <tbody>
     {% for assignment in assignments %}
     <tr>
@@ -15,9 +36,15 @@
       <td>{{ assignment.due_date|default:'—' }}</td>
       {% if assignment.grade %}
       <td>{{ assignment.grade.score }} / {{ assignment.points_possible }}</td>
+      <td>
+        <span class="badge badge-{{ assignment.grade.letter|lower }}">{{ assignment.grade.letter }}</span>
+        <span class="pct">{{ assignment.grade.percentage }}%</span>
+      </td>
       <td>{{ assignment.grade.feedback|default:'—' }}</td>
       {% else %}
-      <td>Not graded</td><td>—</td>
+      <td>Not graded</td>
+      <td><span class="badge badge-none">—</span></td>
+      <td>—</td>
       {% endif %}
     </tr>
     {% endfor %}

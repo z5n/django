@@ -1,24 +1,30 @@
 {% extends 'gradebook/base.html' %}
 {% block title %}Grades · {{ assignment.title }}{% endblock %}
 {% block content %}
-<p><a href = "{% url 'course_detail' assignment.course.id %}">Back to {{ assignment.course.code }}</a></p>
+<p><a href="{% url 'course_detail' assignment.course.id %}">Back to {{ assignment.course.code }}</a></p>
 <h2>{{ assignment.title }}</h2>
 <p>{{ assignment.course.name }} · {{ assignment.points_possible }} points possible</p>
 
 {% if students %}
 <table>
-  <thead><tr><th>Student</th><th>Grade</th><th>Feedback</th><th>Action</th></tr></thead>
+  <thead><tr><th>Student</th><th>Score</th><th>Grade</th><th>Feedback</th><th>Action</th></tr></thead>
   <tbody>
     {% for student in students %}
     <tr>
       <td>{{ student.get_full_name|default:student.username }}</td>
       {% if student.grade %}
       <td>{{ student.grade.score }} / {{ assignment.points_possible }}</td>
+      <td>
+        <span class="badge badge-{{ student.grade.letter|lower }}">{{ student.grade.letter }}</span>
+        <span class="pct">{{ student.grade.percentage }}%</span>
+      </td>
       <td>{{ student.grade.feedback|default:'—' }}</td>
       {% else %}
-      <td>Not graded</td><td>—</td>
+      <td>Not graded</td>
+      <td><span class="badge badge-none">—</span></td>
+      <td>—</td>
       {% endif %}
-      <td><a href = "{% url 'grade_student' assignment.id student.id %}">Enter or edit grade</a></td>
+      <td><a href="{% url 'grade_student' assignment.id student.id %}">Enter or edit grade</a></td>
     </tr>
     {% endfor %}
   </tbody>

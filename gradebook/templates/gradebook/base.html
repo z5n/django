@@ -1,23 +1,42 @@
+{% load static %}
 <!doctype html>
-<html lang = "en">
+<html lang="en">
 
 <head>
-    <meta charset = "utf-8">
-    <meta name = "viewport" content = "width = device-width, initial-scale = 1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}JCU Gradebook{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{% static 'gradebook/img/jcu-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'gradebook/css/styles.css' %}">
 </head>
 
 <body>
     <header>
-        <h2><a href = "{% url 'dashboard' %}">JCU Gradebook</a></h2>
+        <a href="{% url 'dashboard' %}" class="logo">
+            <img src="{% static 'gradebook/img/logo.webp' %}" alt="John Cabot University">
+        </a>
+        <span class="wordmark">Gradebook</span>
         {% if user.is_authenticated %}
-        <p>Signed in as {{ user.get_full_name|default:user.username }}</p>
-        <form method = "post" action = "{% url 'logout' %}">{% csrf_token %}<button type = "submit">Log out</button></form>
+        <div class="user">
+            <p>Signed in as <strong>{{ user.get_full_name|default:user.username }}</strong></p>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+        </div>
         {% endif %}
-        <hr>
     </header>
-    {% if messages %}<ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+
+    {% if messages %}
+    <ul class="messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+    {% endif %}
+
     <main>{% block content %}{% endblock %}</main>
+
+    <footer>
+        <p>John Cabot University &middot; <em>An American university in the heart of Rome</em></p>
+        <p class="fineprint">&copy; {% now "Y" %} John Cabot University</p>
+    </footer>
 </body>
 
 </html>

@@ -1,10 +1,42 @@
 {% extends 'gradebook/base.html' %}
-{% block title %}Student dashboard · JCU Gradebook{% endblock %}
+{% block title %}Student Dashboard · JCU Gradebook{% endblock %}
 {% block content %}
 <h2>Student dashboard</h2>
-{% if courses %}<h3>Your courses</h3>
-<ul>{% for course in courses %}<li><a href = "{% url 'student_course' course.id %}">{{ course.code }} — {{ course.name
-            }}</a> — {{ course.instructor.get_full_name|default:course.instructor.username }}</li>{% endfor %}</ul>
-{% else %}<p>You are not enrolled in any courses yet. Ask your instructor to enroll your account using your username:
-    <strong>{{ user.username }}</strong>.</p>{% endif %}
+
+{% if courses %}
+<section class="stats">
+  <div class="stat">
+    <span class="stat-label">Overall GPA</span>
+    <span class="stat-value">{{ overall_gpa|default_if_none:"—" }}</span>
+    <span class="stat-sub">on a 4.0 scale</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Courses</span>
+    <span class="stat-value">{{ courses|length }}</span>
+    <span class="stat-sub">enrolled this semester</span>
+  </div>
+</section>
+
+<section>
+  <h3>Your courses</h3>
+  <ul class="course-list">
+    {% for course in courses %}
+    <li>
+      <div class="course-info">
+        <a href="{% url 'student_course' course.id %}">{{ course.code }} — {{ course.name }}</a>
+        <span class="instructor">{{ course.instructor.get_full_name|default:course.instructor.username }}</span>
+      </div>
+      {% if course.summary.letter %}
+        <span class="badge badge-{{ course.summary.letter|lower }}">{{ course.summary.letter }}</span>
+        <span class="pct">{{ course.summary.percentage }}%</span>
+      {% else %}
+        <span class="badge badge-none">Not graded</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>You are not enrolled in any courses yet. Ask your instructor to enroll your account using your username: <strong>{{ user.username }}</strong>.</p>
+{% endif %}
 {% endblock %}
